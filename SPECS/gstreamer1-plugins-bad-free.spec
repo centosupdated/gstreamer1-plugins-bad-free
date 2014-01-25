@@ -9,7 +9,7 @@
 
 Name:           gstreamer1-plugins-bad-free
 Version:        1.0.7
-Release:        2%{?dist}
+Release:        4%{?dist}
 Summary:        GStreamer streaming media framework "bad" plugins
 
 License:        LGPLv2+ and LGPLv2
@@ -252,6 +252,12 @@ chrpath --delete $RPM_BUILD_ROOT%{_libdir}/gstreamer-%{majorminor}/libgstcamerab
 %{_libdir}/pkgconfig/gstreamer-plugins-bad-%{majorminor}.pc
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.0.7-4
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.0.7-3
+- Mass rebuild 2013-12-27
+
 * Tue May 07 2013 Colin Walters <walters@verbum.org> - 1.0.7-2
 - Move libgstdecklink to its correct place in extras; needed for RHEL
 
