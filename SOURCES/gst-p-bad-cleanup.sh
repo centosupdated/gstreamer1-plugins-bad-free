@@ -15,12 +15,15 @@ DIRECTORY=`echo $SOURCE | sed 's/\.tar\.xz//'`
 
 ALLOWED="
 aacparse
+accurip
 adpcmdec
 adpcmenc
 aiff
 aiffparse
 amrparse
 asfmux
+audiofxbad
+audiomixer
 audioparsers
 audiovisualizers
 autoconvert
@@ -30,6 +33,7 @@ camerabin2
 cdxaparse
 coloreffects
 colorspace
+compositor
 dataurisrc
 dccp
 debugutils
@@ -51,11 +55,13 @@ inter
 interlace
 invtelecine
 ivfparse
+ivtc
 jpegformat
 jp2kdecimator
 legacyresample
 librfb
 liveadder
+midi
 mve
 mpegdemux
 mpeg4videoparse
@@ -91,6 +97,7 @@ videomeasure
 videoparsers
 videosignal
 vmnc
+yadif
 y4m
 "
 
