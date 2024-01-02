@@ -10,7 +10,7 @@
 
 Name:           gstreamer1-plugins-bad-free
 Version:        1.10.4
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        GStreamer streaming media framework "bad" plugins
 
 License:        LGPLv2+ and LGPLv2
@@ -20,6 +20,8 @@ URL:            http://gstreamer.freedesktop.org/
 # modified with gst-p-bad-cleanup.sh from SOURCE1
 Source0:        gst-plugins-bad-free-%{version}.tar.xz
 Source1:        gst-p-bad-cleanup.sh
+
+Patch0:		0001-mxfdemux-Store-GstMXFDemuxEssenceTrack-in-their-own-.patch
 
 BuildRequires:  gstreamer1-devel >= %{version}
 BuildRequires:  gstreamer1-plugins-base-devel >= %{version}
@@ -185,7 +187,7 @@ aren't tested well enough, or the code is not of good enough quality.
 
 %prep
 %setup -q -n gst-plugins-bad-%{version}
-
+%patch0 -p1
 
 %build
 %configure --disable-silent-rules --disable-fatal-warnings \
@@ -197,7 +199,7 @@ aren't tested well enough, or the code is not of good enough quality.
       --disable-modplug --disable-openexr --disable-qt --disable-schro \
       --disable-teletextdec --disable-vdpau --disable-webrtcdsp \
       --disable-wildmidi --disable-zbar --disable-wayland } \
-    --enable-debug --disable-static --enable-gtk-doc --enable-experimental \
+    --enable-debug --disable-static --disable-gtk-doc --enable-experimental \
     --disable-dts --disable-faac --disable-faad --disable-nas \
     --disable-mimic --disable-libmms --disable-mpeg2enc --disable-mplex \
     --disable-neon --disable-openal --disable-rtmp --disable-xvid \
@@ -507,6 +509,11 @@ chrpath --delete $RPM_BUILD_ROOT%{_libdir}/libgstbadvideo-%{majorminor}.so
 %{_libdir}/pkgconfig/gstreamer-plugins-bad-%{majorminor}.pc
 
 %changelog
+* Wed Dec 13 2023 Wim Taymans <wtaymans@redhat.com> - 1.10.4-4
+- Patch CVE-2023-44446: MXF demuxer use-after-free
+- Disable gtk-doc to fix build
+- Resolves: RHEL-16793
+
 * Mon Oct 09 2017 Wim Taymans <wtaymans@redhat.com> - 1.10.4-3
 - Disable wayland sink plugin
 - Resolves: #1488978
